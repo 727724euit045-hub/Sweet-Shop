@@ -1,0 +1,24 @@
+package com.example.demo.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class LoginController {
+    @GetMapping("/ji")
+    public String login(@RequestParam String username,@RequestParam String password){
+        boolean isValid=validationLogin(username,password);
+        if(isValid){
+            return "Login Successfull";
+        }
+        else{
+            return "Login failed";
+        }
+    }
+    private boolean validationLogin(String username,String password){
+        String uname="Dhivyakaruppaiya";
+        String pas="2007";
+        return username.equals(uname) && password.equals(pas);
+    }
+}
